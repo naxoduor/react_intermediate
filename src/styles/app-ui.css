@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1f2933;
+  background: #fff;
+}
+
+.app-header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  color: #fff;
+  background: #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.layout-row { display: flex; flex-direction: row; }
+.layout-column { display: flex; flex-direction: column; }
+.align-items-center, .align-items-centre { align-items: center; }
+.justify-content-center, .justify-contents-center { justify-content: center; }
+.text-align-center, .text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-10 { margin-top: 10px; margin-bottom: 10px; }
+.mt-8 { margin-top: 8px; }
+.mt-10 { margin-top: 10px; }
+.mt-15 { margin-top: 15px; }
+.mt-40 { margin-top: 40px; }
+.mt-50 { margin-top: 50px; }
+.mr-30 { margin-right: 30px; }
+.px-10 { padding-left: 10px; padding-right: 10px; }
+.px-50 { padding-left: 50px; padding-right: 50px; }
+.py-40 { padding-top: 40px; padding-bottom: 40px; }
+.py-50 { padding-top: 50px; padding-bottom: 50px; }
+.pa-50 { padding: 50px; }
+.w-30 { width: 30%; }
+.w-40 { width: 40%; }
+
+.card {
+  border: 1px solid #d9e2ec;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+button,
+.button {
+  cursor: pointer;
+  border: 1px solid #9fb3c8;
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: #102a43;
+  background: #fff;
+}
+
+button:disabled,
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button.small,
+.small {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+button.large,
+.large {
+  padding: 10px 14px;
+  font-size: 16px;
+}
+
+.outlined {
+  border: 1px solid #9fb3c8;
+}
+
+.white {
+  background: #fff;
+}
+
+input,
+select {
+  min-height: 36px;
+  border: 1px solid #bcccdc;
+  border-radius: 4px;
+}
+
+.form-hint {
+  min-height: 18px;
+  font-size: 12px;
+}
+
+.error-text {
+  color: #c62828;
+}
+
+.success-text {
+  color: #1b5e20;
+}
+
+.slide-up-fade-in {
+  animation: none;
+}
