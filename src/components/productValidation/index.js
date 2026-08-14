@@ -8,31 +8,29 @@ const [product, setProduct]=useState({
 })
 
 const [errors, setErrors]=useState({})
+const [errorPresent, setErrorPresent] = useState(false)
 
-const handleChange = (e) => {
-  const {name, value} = e.target
 
-  setProduct((prev)=>({...prev, [name]:value}))
-}
-
-const validate = () => {
+const handleInputChange = (field, value) => {
+  const updatedProduct = {...product, [field]: value}
+  setProduct(updatedProduct)
+  
+  // Validate on input change
   const newErrors = {}
-  if(!product.name.trim()){
-    newErrors.name="Product is requires"
+  if(field === 'name' && !value.trim()){
+    newErrors.name="Product name is required"
   }
-  if(!product.quantity){
+  if(field === 'quantity' && !value){
     newErrors.quantity="Quantity is required"
   }
-
+  
   setErrors(newErrors)
-  return Object.keys(newErrors).length===0
+  setErrorPresent(Object.keys(newErrors).length > 0)
 }
 
 const handleSubmit = (e) =>{
   e.preventDefault()
-  if(validate){
-    console.log("Product submitted successfully")
-  }
+  console.log("Product submitted successfully") 
 }
 
   return (
@@ -42,7 +40,7 @@ const handleSubmit = (e) =>{
           <label>
             <input
               type="text"
-              onInput={null}
+              onInput={(e) => handleInputChange('name', e.target.value)}
               onBlur={null}
               data-testid="name-input"
               className={`white large outlined`}
@@ -55,7 +53,7 @@ const handleSubmit = (e) =>{
             <input
               type="number"
               data-testid="quantity-input"
-              onInput={null}
+              onInput={(e) => handleInputChange('quantity', e.target.value)}
               onBlur={null}
               className={`white large outlined`}
               placeholder="Quantity"
@@ -63,7 +61,7 @@ const handleSubmit = (e) =>{
             {errors.quantity && <p className="error-text form-hint" data-testid="quantity-input-error">{errors.quantity}
             </p>}
           </label>
-          <button className="mt-50" type="submit" data-testid="submit-button">
+          <button className="mt-50" type="submit" data-testid="submit-button" disabled={errorPresent || !product.name.trim() || !product.quantity}>
             Submit
           </button>
         </form>
